@@ -11,6 +11,8 @@ Tasks are saved to a JSON file so they persist between sessions.
 - Edit task descriptions
 - Delete tasks
 - Clear all completed tasks
+- Optional due dates
+- Optional categories
 
 ## How to Run
 ```bash
@@ -20,7 +22,7 @@ python todo.py
 ## Example
 ```
 To-Do List Manager
-------------------
+-------------------
 1. View Tasks
 2. Add Task
 3. Complete Task
@@ -29,19 +31,10 @@ To-Do List Manager
 6. Clear Completed Tasks
 7. Exit
 
-Enter your choice: 4
+Enter your choice: 2
+Enter the task description: Finish project
+Enter due date (e.g., June 1, 2026) or press Enter to skip: August 5, 2026
+Enter the category (e.g., work, personal) or press Enter to skip: school
 
-Your To-Do List: 
-----------------------------
-1. Make my bed | [Pending]
-----------------------------
-2. Water the plants | [Pending]
-----------------------------
-
-Enter the task number to edit: 1
-
-Current Description: Make my bed
-Enter the new description: Do the laundry
-
-Task updated.
+Task added.
 ```
