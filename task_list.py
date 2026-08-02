@@ -1,4 +1,5 @@
 import json
+from datetime import datetime
 
 file_name = "todo_list.json"
 
@@ -21,22 +22,47 @@ def view_tasks(tasks):
     task_list = tasks["tasks"]
     if task_list:
         print("Your To-Do List: ")
-        print("----------------------------")
+        print("-" * 75)
         for idx, task in enumerate(task_list):
             status = "[Completed]" if task["complete"] else "[Pending]"
-            print(f"{idx + 1}. {task['description']} | {status}") 
-            print("----------------------------")
+            output = [f"{idx + 1}. {task['description']} | {status}"]
+            if task.get("due_date"):
+                output.append(f"Due: {task['due_date']}")
+            if task.get("category"):
+                output.append(f"Category: {task['category']}")
+            print(" | ".join(output))
+            
+            print("-" * 75)
     else:
         print("No tasks to display.")
 
 def create_tasks(tasks):
     description = input("Enter the task description: ").strip()
     if description:
-        tasks["tasks"].append({"description": description, "complete": False})
+        due_date = input("Enter due date (e.g., June 1, 2026) or press Enter to skip: ").strip()
+        if due_date:
+            try:
+                due_date = datetime.strptime(due_date, "%B %d, %Y")
+                due_date = datetime.strftime(due_date, "%B %d, %Y")
+            except ValueError:
+                print("Invalid date format. No due date will be set.")
+                due_date = None
+        else:
+            due_date = None
+        
+        category = input("Enter the category (e.g., work, personal) or press Enter to skip: ").strip()
+        if not category:
+            category = None
+
+        tasks["tasks"].append({"description": description, 
+                               "complete": False, 
+                               "due_date": due_date,
+                               "category": category})
         save_tasks(tasks)
         print("\nTask added.")
     else:
         print("\nDescription cannot be empty.")
+    
 
 def mark_task_complete(tasks):
     view_tasks(tasks)
@@ -59,14 +85,13 @@ def edit_task(tasks):
         if 1 <= task_num <= len(tasks["tasks"]):
             task = tasks["tasks"][task_num - 1]
             print(f"\nCurrent Description: {task['description']}")
-            new_desc = input("Enter the new description: ")
+            new_desc = input("Enter the new description: ").strip()
             if new_desc:
                 task["description"] = new_desc
                 save_tasks(tasks)
                 print("\nTask updated.")
             else:
                 print("\nDescription unchanged.")
-            save_tasks(tasks)
         else:
             print("\nInvalid task number.")
     except:
@@ -90,10 +115,10 @@ def clear_completed_tasks(tasks):
     if confirm in ["yes", "y"]:
         tasks["tasks"] = [task for task in tasks["tasks"] if not task["complete"]]
         print("\nCompleted tasks cleared.")
+        save_tasks(tasks)
     else:
         pass
-                
-
+    
 def main():
     tasks = load_tasks()
     
