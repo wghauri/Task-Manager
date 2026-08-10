@@ -1,6 +1,6 @@
 # Task Manager
 
-A task manager application that lets you add, edit, complete, and organize tasks.
+A task manager application that lets you add, edit, complete, and organize tasks. 
 Tasks are saved to a JSON file so they persist between sessions.
 
 ## Features
