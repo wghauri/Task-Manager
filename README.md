@@ -1,6 +1,6 @@
-# To-Do List Manager
+# Task Manager
 
-A simple command-line To-Do List application written in Python.  
+A task manager application that lets you add, edit, complete, and organize tasks.
 Tasks are saved to a JSON file so they persist between sessions.
 
 ## Features
